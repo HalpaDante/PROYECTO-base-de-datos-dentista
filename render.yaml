@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: administracion-dental
+    env: node
+    buildCommand: |
+      cd frontend && npm install && npm run build
+    startCommand: node backend/server.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+    region: oregon
+    plan: free
